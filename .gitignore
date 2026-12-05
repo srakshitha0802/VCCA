@@ -1,0 +1,19 @@
+# Logs & packages
+logs
+*.log
+node_modules
+dist
+dist-ssr
+*.local
+
+# Environment & submitted enquiries store
+.env
+.env.*
+!.env.example
+data/
+
+# Editor files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
