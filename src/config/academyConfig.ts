@@ -58,9 +58,9 @@ export const academyConfig = {
     category: 'Academic Coaching, Computer Education & Skill Development',
     heroHeadline: 'Building Knowledge. Developing Skills. Shaping Futures.',
     heroSupportingText:
-      'Empowering students in Muthaval, Bhiwandi through cheerful, concept-first school tuition and practical computer training!',
+      'Empowering students in Muthaval, Bhiwandi through concept-first academic coaching (Std 1st to 12th) and practical, career-ready computer education.',
     footerDescription:
-      'A vibrant, student-friendly learning space in Muthaval, Bhiwandi for Std 1st to 12th coaching and hands-on computer education.',
+      'A trusted learning institution in Muthaval, Bhiwandi dedicated to Std 1st–12th academic excellence and hands-on computer education.',
   },
 
   contact: {
@@ -104,6 +104,7 @@ export const academyConfig = {
     { label: 'Courses', href: '#courses' },
     { label: 'Why Us', href: '#why-choose-us' },
     { label: 'Gallery', href: '#gallery' },
+    { label: 'FAQ', href: '#faq' },
     { label: 'Contact', href: '#contact' },
   ],
 
@@ -518,6 +519,34 @@ export const academyConfig = {
       isTemporaryPhoto: false,
     },
   ] as GalleryPhoto[],
+
+  faqs: [
+    {
+      question: 'What courses and academic coaching programs do you offer?',
+      answer:
+        'We offer comprehensive school and junior-college coaching from Std 1st to 10th (English, Semi-English, and Marathi mediums) and Std 11th & 12th (Science, Commerce, and Arts), alongside practical computer courses including Basic Computer, MS-Office, Tally (ERP 9 with GST) & C++, Web Designing, and Computer Typing.',
+    },
+    {
+      question: 'How do I enrol or enquire about a course?',
+      answer:
+        'You can submit your details using the Student & Parent Enquiry Form on this website, call us directly at +91 98338 82256 or +91 88500 86944, or visit our campus at Shop No. 1, Shreyas Apartment, near Jai Malhar Office, Muthaval, Bhiwandi.',
+    },
+    {
+      question: 'Which mediums are supported for school tuition?',
+      answer:
+        'Our Std 1st to 10th coaching supports English, Semi-English, and Marathi medium students, with dedicated focus on concept clarity, whiteboard instruction, and regular assessments.',
+    },
+    {
+      question: 'Do your computer courses include hands-on practical training?',
+      answer:
+        'Yes. Students receive practical workstation training in our air-conditioned computer lab. We also offer the ETH COMPLIT joint program (Savitribai Phule Pune University & ETH Research Lab) for Financial Accounting in Tally.ERP 9 with GST and C++.',
+    },
+    {
+      question: 'How can I know the current batch timings and fee structure?',
+      answer:
+        'Batch schedules and course fees depend on the student’s standard, medium, or computer track. Please call +91 98338 82256 or submit an admission enquiry so our team can share exact timings and details.',
+    },
+  ] as const,
 
   images: {
     heroMain: '/images/academy/classroom-teacher-whiteboard.jpg',

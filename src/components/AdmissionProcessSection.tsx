@@ -13,25 +13,24 @@ export const AdmissionProcessSection: React.FC<AdmissionProcessSectionProps> = (
   return (
     <section
       id="admissions"
-      className="bg-[#FFFDF7] py-20 sm:py-24 border-b-2 border-[#0F172A]"
+      className="bg-[#FFFFFF] py-20 sm:py-24 border-b border-[#0B1A30]/10"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <SectionHeading
-            eyebrow="Easy 4-Step Admission"
-            pillColor="#34D399"
-            title="Joining Vision Classes Is Super Simple."
-            description="No complicated paperwork—chat with our team, pick your Std or computer batch, and jump straight into learning."
+            eyebrow="4-Step Admission Process"
+            title="A Seamless Start to Your Learning Journey"
+            description="No complicated formalities—connect with our counsellors, select your standard or computer track, and begin learning with confidence."
           />
 
           <Reveal delay={0.08}>
             <button
               type="button"
               onClick={onEnquireClick}
-              className="neo-btn inline-flex items-center gap-2.5 rounded-full bg-[#FFD43B] px-6 py-3.5 font-playful text-base font-semibold text-[#0F172A] hover:bg-[#34D399] cursor-pointer shrink-0"
+              className="btn-primary inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 text-sm sm:text-base font-semibold cursor-pointer shrink-0"
             >
-              <span>Enquire Now</span>
-              <ArrowRight className="h-4.5 w-4.5" aria-hidden="true" />
+              <span>Start Admission Enquiry</span>
+              <ArrowRight className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
             </button>
           </Reveal>
         </div>
@@ -41,22 +40,20 @@ export const AdmissionProcessSection: React.FC<AdmissionProcessSectionProps> = (
             <Reveal
               key={item.step}
               delay={0.06 * idx}
-              className="neo-card flex flex-col rounded-3xl bg-[#FFFFFF] p-6"
+              className="editorial-card flex flex-col rounded-2xl p-6"
             >
               <div className="flex items-center justify-between">
-                <span
-                  style={{ backgroundColor: item.tint }}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-[#0F172A] font-playful text-lg font-bold text-[#0F172A] shadow-[2px_2px_0px_#0F172A]"
-                >
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#0B1A30] border border-[#D4AF37]/50 font-serif-display text-lg font-bold text-[#D4AF37]">
                   {item.step}
                 </span>
-                <div className="h-[2px] flex-1 ml-4 bg-[#0F172A]/15" aria-hidden="true" />
+                <div
+                  className="h-[1px] flex-1 ml-4 bg-gradient-to-r from-[#D4AF37]/60 to-transparent"
+                  aria-hidden="true"
+                />
               </div>
 
-              <h3 className="mt-6 font-display text-xl font-extrabold text-[#0F172A]">
-                {item.title}
-              </h3>
-              <p className="mt-2.5 text-sm leading-relaxed font-medium text-[#0F172A]/75">
+              <h3 className="mt-6 text-lg font-bold text-[#0B1A30]">{item.title}</h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#475569]">
                 {item.description}
               </p>
             </Reveal>

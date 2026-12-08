@@ -1,7 +1,7 @@
 import React from 'react'
 import { motion, useReducedMotion, type HTMLMotionProps } from 'framer-motion'
 
-const EASE_BOUNCY = [0.22, 1, 0.36, 1] as const
+const EASE_EDITORIAL = [0.22, 1, 0.36, 1] as const
 
 interface RevealProps extends HTMLMotionProps<'div'> {
   delay?: number
@@ -12,7 +12,7 @@ interface RevealProps extends HTMLMotionProps<'div'> {
 export const Reveal: React.FC<RevealProps> = ({
   children,
   delay = 0,
-  y = 20,
+  y = 18,
   className = '',
   ...props
 }) => {
@@ -27,7 +27,7 @@ export const Reveal: React.FC<RevealProps> = ({
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.52, delay, ease: EASE_BOUNCY }}
+      transition={{ duration: 0.55, delay, ease: EASE_EDITORIAL }}
       className={className}
       {...props}
     >
@@ -42,7 +42,6 @@ interface SectionHeadingProps {
   description?: string
   align?: 'left' | 'center'
   theme?: 'light' | 'dark'
-  pillColor?: string
   id?: string
 }
 
@@ -52,34 +51,49 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
   description,
   align = 'left',
   theme = 'light',
-  pillColor = '#FFD43B',
   id,
 }) => {
   const isDark = theme === 'dark'
-  const alignClasses = align === 'center' ? 'text-center mx-auto max-w-3xl' : 'max-w-2xl'
+  const isCenter = align === 'center'
+  const alignClasses = isCenter ? 'text-center mx-auto max-w-3xl' : 'max-w-2xl'
 
   return (
     <Reveal className={alignClasses} id={id}>
-      <span
-        style={{ backgroundColor: pillColor }}
-        className="inline-flex items-center gap-2 rounded-full border-2 border-[#0F172A] px-3.5 py-1 font-playful text-xs font-semibold uppercase tracking-[0.12em] text-[#0F172A] shadow-[2px_2px_0px_#0F172A]"
+      <div
+        className={`inline-flex items-center gap-2.5 ${
+          isCenter ? 'justify-center' : 'justify-start'
+        }`}
       >
-        <span className="h-2 w-2 rounded-full bg-[#0F172A]" aria-hidden="true" />
-        <span>{eyebrow}</span>
-      </span>
+        <span className="h-[1px] w-6 bg-[#D4AF37]" aria-hidden="true" />
+        <span
+          className={`text-xs font-bold uppercase tracking-[0.2em] ${
+            isDark ? 'text-[#D4AF37]' : 'text-[#1E3A8A]'
+          }`}
+        >
+          {eyebrow}
+        </span>
+        {isCenter && <span className="h-[1px] w-6 bg-[#D4AF37]" aria-hidden="true" />}
+      </div>
 
       <h2
-        className={`mt-5 font-display text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold leading-[1.1] tracking-tight ${
-          isDark ? 'text-[#FFFDF7]' : 'text-[#0F172A]'
+        className={`mt-3.5 font-serif-display text-3xl sm:text-4xl lg:text-[2.65rem] font-bold leading-[1.14] tracking-tight ${
+          isDark ? 'text-[#FFFFFF]' : 'text-[#0B1A30]'
         }`}
       >
         {title}
       </h2>
 
+      <div
+        className={`mt-4 h-[2px] w-16 bg-gradient-to-r from-[#D4AF37] to-[#D4AF37]/20 ${
+          isCenter ? 'mx-auto' : ''
+        }`}
+        aria-hidden="true"
+      />
+
       {description && (
         <p
           className={`mt-4 text-base sm:text-[1.0625rem] leading-relaxed ${
-            isDark ? 'text-[#E2E8F0]' : 'text-[#0F172A]/75'
+            isDark ? 'text-[#CBD5E1]' : 'text-[#475569]'
           }`}
         >
           {description}

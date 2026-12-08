@@ -1,5 +1,13 @@
 import React, { useState } from 'react'
-import { AlertCircle, CheckCircle2, Loader2, MapPin, Phone, Send, Sparkles } from 'lucide-react'
+import {
+  AlertCircle,
+  ArrowUpRight,
+  CheckCircle2,
+  Loader2,
+  MapPin,
+  Phone,
+  ShieldCheck,
+} from 'lucide-react'
 import { academyConfig } from '../config/academyConfig'
 import { Reveal, SectionHeading } from './MotionPrimitives'
 
@@ -21,9 +29,9 @@ interface FormState {
 type FieldErrors = Partial<Record<keyof FormState | 'interestedCourse', string>>
 
 const LEARNING_MODES = [
-  'In-Person Classroom Coaching',
-  'In-Person Computer Lab Practicals',
-  'Both Academic & Computer Program',
+  { value: 'In-Person Classroom Coaching', label: 'Classroom Coaching' },
+  { value: 'In-Person Computer Lab Practicals', label: 'Computer Lab' },
+  { value: 'Both Academic & Computer Program', label: 'Both Programs' },
 ]
 
 export const EnquirySection: React.FC<EnquirySectionProps> = ({
@@ -46,7 +54,7 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
     mobile: '',
     email: '',
     currentClass: '',
-    preferredMode: LEARNING_MODES[0],
+    preferredMode: LEARNING_MODES[0].value,
     message: '',
   })
 
@@ -148,7 +156,7 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
         mobile: '',
         email: '',
         currentClass: '',
-        preferredMode: LEARNING_MODES[0],
+        preferredMode: LEARNING_MODES[0].value,
         message: '',
       })
       onCourseChange('')
@@ -163,13 +171,17 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
     }
   }
 
-  const inputClasses =
-    'mt-1.5 w-full rounded-xl border-2 border-[#0F172A] bg-[#FFFFFF] px-3.5 py-2.5 text-sm font-medium text-[#0F172A] placeholder:text-[#0F172A]/40 focus:bg-[#FFFDF7] focus:outline-none focus:ring-2 focus:ring-[#FFD43B]'
+  const getInputClass = (hasError?: string) =>
+    `mt-1.5 w-full rounded-xl border bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#0B1A30] placeholder:text-[#94A3B8] transition-colors focus:outline-none focus:ring-2 ${
+      hasError
+        ? 'border-[#DC2626] focus:border-[#DC2626] focus:ring-[#DC2626]/20'
+        : 'border-[#CBD5E1] focus:border-[#0B1A30] focus:ring-[#D4AF37]/30'
+    }`
 
   return (
     <section
       id="enquiry"
-      className="bg-[#C4B5FD]/35 py-20 sm:py-24 border-b-2 border-[#0F172A]"
+      className="bg-[#FAF9F6] py-20 sm:py-24 border-b border-[#0B1A30]/10"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-12 items-start">
@@ -177,90 +189,92 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
           <div className="lg:col-span-5">
             <SectionHeading
               eyebrow="Admissions Enquiry"
-              pillColor="#FFD43B"
-              title="Ready to Join? Let’s Talk!"
-              description="Send us your student’s class, medium, or computer course interest. Our team will share batch timings, syllabus overview, and fee details."
+              title="Get in Touch"
+              description="Fill out the form with the student’s class, medium, or computer course interest, and our academic team will reach out to you shortly."
             />
 
             <Reveal delay={0.08} className="mt-8 space-y-5">
-              <div className="neo-card rounded-3xl bg-[#FFD43B] p-6">
-                <p className="font-playful text-xs font-bold uppercase tracking-wider text-[#0F172A]/80">
+              <div className="rounded-2xl bg-[#0B1A30] border border-[#D4AF37]/35 p-6 text-[#FFFFFF] shadow-md">
+                <p className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-[#D4AF37]">
                   Direct Admissions Helpline
                 </p>
-                <div className="mt-2 flex flex-col gap-1.5">
+                <div className="mt-3 flex flex-col gap-2">
                   <a
                     href={academyConfig.contact.phoneHref}
-                    className="inline-flex items-center gap-2.5 font-display text-2xl font-extrabold text-[#0F172A] hover:text-[#2563EB] transition-colors"
+                    className="inline-flex items-center gap-2.5 font-serif-display text-2xl font-bold text-[#FFFFFF] hover:text-[#D4AF37] transition-colors"
                   >
-                    <Phone className="h-5 w-5" aria-hidden="true" />
+                    <Phone className="h-5 w-5 text-[#D4AF37]" aria-hidden="true" />
                     <span>{academyConfig.contact.phoneDisplay}</span>
                   </a>
                   <a
                     href={academyConfig.contact.secondaryPhoneHref}
-                    className="inline-flex items-center gap-2.5 font-display text-lg font-bold text-[#0F172A]/85 hover:text-[#2563EB] transition-colors"
+                    className="inline-flex items-center gap-2.5 text-base font-semibold text-[#CBD5E1] hover:text-[#D4AF37] transition-colors"
                   >
-                    <Phone className="h-4 w-4" aria-hidden="true" />
+                    <Phone className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
                     <span>{academyConfig.contact.secondaryPhoneDisplay}</span>
                   </a>
                 </div>
-                <p className="mt-2.5 text-sm font-medium text-[#0F172A]/85">
-                  Call directly for instant batch &amp; admission guidance.
+                <p className="mt-3 text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">
+                  Call directly for instant batch availability, medium details, and admission
+                  counselling.
                 </p>
               </div>
 
-              <div className="neo-card rounded-3xl bg-[#FFFFFF] p-6">
-                <p className="font-playful text-xs font-bold uppercase tracking-wider text-[#2563EB]">
-                  Visit Our Academy
+              <div className="rounded-2xl bg-[#FFFFFF] border border-[#0B1A30]/10 p-6 shadow-xs">
+                <p className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-[#1E3A8A]">
+                  Campus Address
                 </p>
-                <div className="mt-2.5 flex items-start gap-2.5 text-sm font-medium text-[#0F172A]/85 leading-relaxed">
-                  <MapPin className="h-5 w-5 text-[#FF6B8B] shrink-0 mt-0.5" aria-hidden="true" />
+                <div className="mt-3 flex items-start gap-3 text-sm text-[#475569] leading-relaxed">
+                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FAF9F6] border border-[#D4AF37]/40 text-[#D4AF37]">
+                    <MapPin className="h-4 w-4" aria-hidden="true" />
+                  </span>
                   <span>{academyConfig.contact.address.fullFormatted}</span>
                 </div>
               </div>
             </Reveal>
           </div>
 
-          {/* Right Form Card */}
+          {/* Right Form Card (Styled after Design System & Mobile Enquiry Form) */}
           <Reveal delay={0.06} className="lg:col-span-7">
-            <div className="neo-card rounded-3xl bg-[#FFFFFF] p-6 sm:p-9">
-              <div className="mb-6 pb-5 border-b-2 border-dashed border-[#0F172A]/15 flex items-center justify-between gap-4">
+            <div className="rounded-2xl bg-[#FFFFFF] border border-[#D4AF37]/30 p-6 sm:p-9 shadow-[0_20px_50px_-15px_rgba(11,26,48,0.12)]">
+              <div className="mb-6 pb-5 border-b border-[#0B1A30]/10 flex items-center justify-between gap-4">
                 <div>
-                  <h3 className="font-display text-2xl font-extrabold text-[#0F172A]">
+                  <h3 className="font-serif-display text-2xl font-bold text-[#0B1A30]">
                     Student &amp; Parent Enquiry Form
                   </h3>
-                  <p className="mt-1 text-sm font-medium text-[#0F172A]/70">
-                    Fields with <span className="text-[#FF6B8B] font-bold">*</span> help us reach
-                    out quickly.
+                  <p className="mt-1 text-xs sm:text-sm text-[#64748B]">
+                    Fields marked with <span className="text-[#DC2626] font-semibold">*</span> are
+                    required.
                   </p>
                 </div>
-                <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border-2 border-[#0F172A] bg-[#34D399] px-3 py-1 font-playful text-xs font-semibold text-[#0F172A]">
-                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Fast Reply</span>
+                <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#FAF9F6] border border-[#D4AF37]/50 px-3.5 py-1.5 text-xs font-semibold text-[#0B1A30]">
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#16A34A]" aria-hidden="true" />
+                  <span>Direct Academy Desk</span>
                 </span>
               </div>
 
               {successInfo ? (
                 <div
                   role="status"
-                  className="rounded-2xl border-2 border-[#0F172A] bg-[#FFF6CC] p-7 text-center"
+                  className="rounded-2xl border border-[#16A34A]/35 bg-[#FAF9F6] p-8 text-center"
                 >
-                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-[#0F172A] bg-[#34D399] text-[#0F172A]">
+                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#16A34A]/10 border border-[#16A34A]/30 text-[#16A34A]">
                     <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                   </div>
-                  <h4 className="mt-4 font-display text-2xl font-extrabold text-[#0F172A]">
-                    Yay! Enquiry Received
+                  <h4 className="mt-4 font-serif-display text-2xl font-bold text-[#0B1A30]">
+                    Enquiry Submitted Successfully
                   </h4>
-                  <p className="mt-2 text-sm font-medium text-[#0F172A]/80 max-w-md mx-auto leading-relaxed">
+                  <p className="mt-2 text-sm text-[#475569] max-w-md mx-auto leading-relaxed">
                     {successInfo.message}
                   </p>
-                  <div className="mt-4 inline-block rounded-full border-2 border-[#0F172A] bg-[#FFFFFF] px-4 py-1.5 font-playful text-xs font-bold text-[#0F172A]">
+                  <div className="mt-4 inline-block rounded-full border border-[#D4AF37]/60 bg-[#FFFFFF] px-4 py-1.5 text-xs font-bold text-[#0B1A30]">
                     Reference ID: {successInfo.referenceId}
                   </div>
                   <div className="mt-6">
                     <button
                       type="button"
                       onClick={() => setSuccessInfo(null)}
-                      className="neo-btn inline-flex items-center justify-center rounded-full bg-[#FFD43B] px-5 py-2.5 font-playful text-sm font-semibold text-[#0F172A] cursor-pointer"
+                      className="btn-primary inline-flex items-center justify-center rounded-full px-6 py-2.5 text-sm font-semibold cursor-pointer"
                     >
                       Submit Another Enquiry
                     </button>
@@ -271,9 +285,9 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
                   {submitError && (
                     <div
                       role="alert"
-                      className="flex items-start gap-3 rounded-2xl border-2 border-[#0F172A] bg-[#FFE4E6] px-4 py-3 text-sm font-semibold text-[#0F172A]"
+                      className="flex items-start gap-3 rounded-xl border border-[#DC2626]/40 bg-[#FEF2F2] px-4 py-3 text-sm font-medium text-[#991B1B]"
                     >
-                      <AlertCircle className="h-5 w-5 shrink-0 text-[#E11D48] mt-0.5" />
+                      <AlertCircle className="h-5 w-5 shrink-0 text-[#DC2626] mt-0.5" />
                       <span>{submitError}</span>
                     </div>
                   )}
@@ -282,9 +296,9 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
                     <div>
                       <label
                         htmlFor="studentName"
-                        className="block font-playful text-xs font-bold uppercase tracking-wider text-[#0F172A]"
+                        className="block text-xs font-bold uppercase tracking-wider text-[#0B1A30]"
                       >
-                        Student Name <span className="text-[#E11D48]">*</span>
+                        Student&apos;s Full Name <span className="text-[#DC2626]">*</span>
                       </label>
                       <input
                         id="studentName"
@@ -294,10 +308,10 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
                         value={form.studentName}
                         onChange={handleChange}
                         placeholder="Enter student’s full name"
-                        className={inputClasses}
+                        className={getInputClass(errors.studentName)}
                       />
                       {errors.studentName && (
-                        <p className="mt-1 text-xs font-semibold text-[#E11D48]">
+                        <p className="mt-1.5 text-xs font-medium text-[#DC2626]">
                           {errors.studentName}
                         </p>
                       )}
@@ -306,9 +320,10 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
                     <div>
                       <label
                         htmlFor="parentName"
-                        className="block font-playful text-xs font-bold uppercase tracking-wider text-[#0F172A]"
+                        className="block text-xs font-bold uppercase tracking-wider text-[#0B1A30]"
                       >
-                        Parent / Guardian Name <span className="text-[#E11D48]">*</span>
+                        Parent&apos;s / Guardian&apos;s Name{' '}
+                        <span className="text-[#DC2626]">*</span>
                       </label>
                       <input
                         id="parentName"
@@ -318,10 +333,10 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
                         value={form.parentName}
                         onChange={handleChange}
                         placeholder="Enter parent or guardian’s name"
-                        className={inputClasses}
+                        className={getInputClass(errors.parentName)}
                       />
                       {errors.parentName && (
-                        <p className="mt-1 text-xs font-semibold text-[#E11D48]">
+                        <p className="mt-1.5 text-xs font-medium text-[#DC2626]">
                           {errors.parentName}
                         </p>
                       )}
@@ -332,22 +347,27 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
                     <div>
                       <label
                         htmlFor="mobile"
-                        className="block font-playful text-xs font-bold uppercase tracking-wider text-[#0F172A]"
+                        className="block text-xs font-bold uppercase tracking-wider text-[#0B1A30]"
                       >
-                        Mobile Number <span className="text-[#E11D48]">*</span>
+                        Mobile Number <span className="text-[#DC2626]">*</span>
                       </label>
-                      <input
-                        id="mobile"
-                        name="mobile"
-                        type="tel"
-                        required
-                        value={form.mobile}
-                        onChange={handleChange}
-                        placeholder="e.g. 98XXXXXXXX"
-                        className={inputClasses}
-                      />
+                      <div className="mt-1.5 flex rounded-xl border border-[#CBD5E1] bg-[#FFFFFF] overflow-hidden focus-within:border-[#0B1A30] focus-within:ring-2 focus-within:ring-[#D4AF37]/30">
+                        <span className="inline-flex items-center px-3 bg-[#FAF9F6] border-r border-[#E2E8F0] text-xs font-semibold text-[#0B1A30]">
+                          +91
+                        </span>
+                        <input
+                          id="mobile"
+                          name="mobile"
+                          type="tel"
+                          required
+                          value={form.mobile}
+                          onChange={handleChange}
+                          placeholder="98XXXXXXXX"
+                          className="w-full px-3.5 py-2.5 text-sm text-[#0B1A30] placeholder:text-[#94A3B8] focus:outline-none"
+                        />
+                      </div>
                       {errors.mobile && (
-                        <p className="mt-1 text-xs font-semibold text-[#E11D48]">
+                        <p className="mt-1.5 text-xs font-medium text-[#DC2626]">
                           {errors.mobile}
                         </p>
                       )}
@@ -356,7 +376,7 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
                     <div>
                       <label
                         htmlFor="email"
-                        className="block font-playful text-xs font-bold uppercase tracking-wider text-[#0F172A]"
+                        className="block text-xs font-bold uppercase tracking-wider text-[#0B1A30]"
                       >
                         Email Address
                       </label>
@@ -367,10 +387,10 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
                         value={form.email}
                         onChange={handleChange}
                         placeholder="Optional email address"
-                        className={inputClasses}
+                        className={getInputClass(errors.email)}
                       />
                       {errors.email && (
-                        <p className="mt-1 text-xs font-semibold text-[#E11D48]">
+                        <p className="mt-1.5 text-xs font-medium text-[#DC2626]">
                           {errors.email}
                         </p>
                       )}
@@ -381,9 +401,9 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
                     <div>
                       <label
                         htmlFor="interestedCourse"
-                        className="block font-playful text-xs font-bold uppercase tracking-wider text-[#0F172A]"
+                        className="block text-xs font-bold uppercase tracking-wider text-[#0B1A30]"
                       >
-                        Interested Course <span className="text-[#E11D48]">*</span>
+                        Select Course of Interest <span className="text-[#DC2626]">*</span>
                       </label>
                       <select
                         id="interestedCourse"
@@ -391,7 +411,7 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
                         required
                         value={activeCourse}
                         onChange={handleChange}
-                        className={inputClasses}
+                        className={getInputClass(errors.interestedCourse)}
                       >
                         {courseOptions.map((title) => (
                           <option key={title} value={title}>
@@ -400,7 +420,7 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
                         ))}
                       </select>
                       {errors.interestedCourse && (
-                        <p className="mt-1 text-xs font-semibold text-[#E11D48]">
+                        <p className="mt-1.5 text-xs font-medium text-[#DC2626]">
                           {errors.interestedCourse}
                         </p>
                       )}
@@ -409,9 +429,9 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
                     <div>
                       <label
                         htmlFor="currentClass"
-                        className="block font-playful text-xs font-bold uppercase tracking-wider text-[#0F172A]"
+                        className="block text-xs font-bold uppercase tracking-wider text-[#0B1A30]"
                       >
-                        Current Class / Level <span className="text-[#E11D48]">*</span>
+                        Current Education Level <span className="text-[#DC2626]">*</span>
                       </label>
                       <input
                         id="currentClass"
@@ -421,39 +441,53 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
                         value={form.currentClass}
                         onChange={handleChange}
                         placeholder="e.g. Std 5th, Std 10th, Std 12th, Beginner"
-                        className={inputClasses}
+                        className={getInputClass(errors.currentClass)}
                       />
                       {errors.currentClass && (
-                        <p className="mt-1 text-xs font-semibold text-[#E11D48]">
+                        <p className="mt-1.5 text-xs font-medium text-[#DC2626]">
                           {errors.currentClass}
                         </p>
                       )}
                     </div>
                   </div>
 
+                  {/* Segmented Pill Selector for Preferred Mode (Image 4 motif) */}
                   <div>
-                    <label
-                      htmlFor="preferredMode"
-                      className="block font-playful text-xs font-bold uppercase tracking-wider text-[#0F172A]"
+                    <span className="block text-xs font-bold uppercase tracking-wider text-[#0B1A30]">
+                      Preferred Mode of Learning <span className="text-[#DC2626]">*</span>
+                    </span>
+                    <div
+                      role="radiogroup"
+                      aria-label="Preferred Mode of Learning"
+                      className="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-2 rounded-xl border border-[#CBD5E1] bg-[#FAF9F6] p-1.5"
                     >
-                      Preferred Learning Mode <span className="text-[#E11D48]">*</span>
-                    </label>
-                    <select
-                      id="preferredMode"
-                      name="preferredMode"
-                      required
-                      value={form.preferredMode}
-                      onChange={handleChange}
-                      className={inputClasses}
-                    >
-                      {LEARNING_MODES.map((mode) => (
-                        <option key={mode} value={mode}>
-                          {mode}
-                        </option>
-                      ))}
-                    </select>
+                      {LEARNING_MODES.map((mode) => {
+                        const isSelected = form.preferredMode === mode.value
+                        return (
+                          <button
+                            key={mode.value}
+                            type="button"
+                            role="radio"
+                            aria-checked={isSelected}
+                            onClick={() => {
+                              setForm((prev) => ({ ...prev, preferredMode: mode.value }))
+                              if (errors.preferredMode) {
+                                setErrors((prev) => ({ ...prev, preferredMode: undefined }))
+                              }
+                            }}
+                            className={`rounded-lg px-3 py-2 text-xs font-semibold transition-all cursor-pointer ${
+                              isSelected
+                                ? 'bg-[#FFFFFF] text-[#0B1A30] border border-[#D4AF37] shadow-xs'
+                                : 'text-[#475569] hover:text-[#0B1A30]'
+                            }`}
+                          >
+                            {mode.label}
+                          </button>
+                        )
+                      })}
+                    </div>
                     {errors.preferredMode && (
-                      <p className="mt-1 text-xs font-semibold text-[#E11D48]">
+                      <p className="mt-1.5 text-xs font-medium text-[#DC2626]">
                         {errors.preferredMode}
                       </p>
                     )}
@@ -462,9 +496,9 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
                   <div>
                     <label
                       htmlFor="message"
-                      className="block font-playful text-xs font-bold uppercase tracking-wider text-[#0F172A]"
+                      className="block text-xs font-bold uppercase tracking-wider text-[#0B1A30]"
                     >
-                      Message / Questions
+                      Your Message / Query
                     </label>
                     <textarea
                       id="message"
@@ -473,14 +507,14 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
                       value={form.message}
                       onChange={handleChange}
                       placeholder="Mention preferred medium (English/Semi/Marathi), batch timing, or questions..."
-                      className={inputClasses}
+                      className={getInputClass()}
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="neo-btn w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-[#FFD43B] px-6 py-3.5 font-playful text-base font-semibold text-[#0F172A] hover:bg-[#34D399] disabled:opacity-60 cursor-pointer"
+                    className="btn-primary w-full inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm sm:text-base font-semibold disabled:opacity-60 cursor-pointer"
                   >
                     {submitting ? (
                       <>
@@ -489,8 +523,8 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
                       </>
                     ) : (
                       <>
-                        <Send className="h-4.5 w-4.5" aria-hidden="true" />
-                        <span>Submit Admission Enquiry</span>
+                        <span>Submit Enquiry</span>
+                        <ArrowUpRight className="h-4.5 w-4.5 text-[#D4AF37]" aria-hidden="true" />
                       </>
                     )}
                   </button>

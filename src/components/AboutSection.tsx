@@ -8,63 +8,61 @@ const aboutHighlights = [
     title: 'Student-Focused Teaching',
     detail: 'Interactive sessions paced so every learner feels comfortable asking questions.',
     icon: Compass,
-    tint: '#FFD43B',
   },
   {
     title: 'Conceptual Understanding',
-    detail: 'Building strong fundamentals in every subject instead of last-minute mugging.',
+    detail: 'Building strong fundamentals in every subject rather than rote memorization.',
     icon: Layers,
-    tint: '#C4B5FD',
   },
   {
-    title: 'Practical Learning',
-    detail: 'Hands-on computer lab time so kids & teens learn real digital tools by doing.',
+    title: 'Practical Computer Training',
+    detail: 'Hands-on computer lab sessions so students master real digital tools by doing.',
     icon: Sparkles,
-    tint: '#34D399',
   },
   {
     title: 'Supportive Environment',
-    detail: 'A bright, welcoming classroom vibe where students actually enjoy showing up.',
+    detail: 'A disciplined yet welcoming classroom atmosphere where learners thrive.',
     icon: ShieldCheck,
-    tint: '#FF6B8B',
   },
   {
-    title: 'Skill Development',
-    detail: 'School academics (Std 1st–12th) paired with future-ready computer courses.',
+    title: 'Academic & Skill Growth',
+    detail: 'School coaching (Std 1st–12th) paired with career-ready computer education.',
     icon: CheckCircle2,
-    tint: '#E0F2FE',
   },
 ]
 
 export const AboutSection: React.FC = () => {
   return (
-    <section id="about" className="bg-[#FFF6CC]/55 py-20 sm:py-24 border-b-2 border-[#0F172A]">
+    <section id="about" className="bg-[#FFFFFF] py-20 sm:py-24 border-b border-[#0B1A30]/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-          {/* Left Split: Real Classroom Photo Bento Stack */}
+          {/* Left Real Classroom Photo Showcase */}
           <Reveal className="lg:col-span-5">
-            <div className="relative">
-              {/* Main Portrait Classroom Photo */}
-              <div className="neo-card overflow-hidden rounded-3xl bg-[#FFFFFF] p-2.5">
-                <div className="overflow-hidden rounded-2xl aspect-[4/5] bg-[#0F172A]">
+            <div className="relative pb-6 sm:pr-6">
+              <div
+                aria-hidden="true"
+                className="hidden sm:block absolute top-4 left-4 right-0 bottom-0 rounded-2xl border border-[#D4AF37]/45 pointer-events-none"
+              />
+              <div className="relative rounded-2xl bg-[#FAF9F6] p-2.5 border border-[#0B1A30]/10 shadow-[0_18px_40px_-15px_rgba(11,26,48,0.14)]">
+                <div className="overflow-hidden rounded-xl aspect-[4/5] bg-[#0B1A30]">
                   <img
                     src={academyConfig.images.aboutPortrait}
-                    alt="Young learners studying in our sunlit classroom at Vision Classes"
-                    className="h-full w-full object-cover object-center scale-[1.04]"
+                    alt="Students studying in our sunlit classroom at Vision Classes"
+                    className="h-full w-full object-cover object-center scale-[1.03]"
                     loading="lazy"
                   />
                 </div>
-                <div className="mt-3 px-2 pb-1 flex items-center justify-between text-xs font-playful font-semibold text-[#0F172A]">
-                  <span>Bright Classrooms</span>
-                  <span className="rounded-full border border-[#0F172A] bg-[#FFD43B] px-2.5 py-0.5">
+                <div className="mt-3 px-2 pb-1 flex items-center justify-between text-xs font-semibold text-[#0B1A30]">
+                  <span>Dedicated Classrooms</span>
+                  <span className="rounded-full border border-[#D4AF37]/50 bg-[#FFFFFF] px-3 py-0.5 text-[0.7rem] text-[#1E3A8A]">
                     Muthaval, Bhiwandi
                   </span>
                 </div>
               </div>
 
-              {/* Overlapping Secondary Real Classroom Photo */}
-              <div className="hidden sm:block absolute -bottom-6 -right-5 w-52 neo-card overflow-hidden rounded-2xl bg-[#FFFFFF] p-1.5 rotate-2">
-                <div className="overflow-hidden rounded-xl aspect-[4/3]">
+              {/* Overlapping Secondary Real Photo */}
+              <div className="hidden sm:block absolute -bottom-2 right-0 w-48 rounded-xl bg-[#FFFFFF] p-1.5 border border-[#D4AF37]/50 shadow-xl">
+                <div className="overflow-hidden rounded-lg aspect-[4/3]">
                   <img
                     src={academyConfig.images.aboutSecondary}
                     alt="Students writing class notes attentively"
@@ -76,21 +74,20 @@ export const AboutSection: React.FC = () => {
             </div>
           </Reveal>
 
-          {/* Right Split: Editorial Narrative & Colorful Stickers */}
+          {/* Right Editorial Narrative */}
           <div className="lg:col-span-7">
             <SectionHeading
               eyebrow="About the Academy"
-              pillColor="#34D399"
-              title="Education That Builds Confidence and Capability."
-              description="At Vision Classes & Computer Academy, we make learning clear, approachable, and fun—combining Std 1st to 12th academic coaching with practical computer education under one cheerful roof."
+              title="About Vision Classes & Computer Academy"
+              description="We combine Std 1st to 12th academic coaching with practical computer education under one trusted roof—helping students build clarity, confidence, and lasting capability."
             />
 
             <Reveal delay={0.08}>
-              <p className="mt-4 text-base leading-relaxed text-[#0F172A]/80 font-medium">
-                Whether your child is in primary school learning foundational concepts, preparing
-                for board exams in Std 10th or 12th, or learning Basic Computers, MS-Office,
-                Tally &amp; C++, Web Designing, or Typing—our friendly teachers guide every learner
-                step by step.
+              <p className="mt-4 text-base leading-relaxed text-[#475569]">
+                Whether a student is building early school fundamentals, preparing for Std 10th or
+                12th board examinations across English, Semi-English, or Marathi mediums, or
+                gaining practical skills in Basic Computers, MS-Office, Tally &amp; C++, Web
+                Designing, or Typing—our faculty provides structured, step-by-step mentorship.
               </p>
             </Reveal>
 
@@ -100,23 +97,20 @@ export const AboutSection: React.FC = () => {
                 return (
                   <Reveal
                     key={item.title}
-                    delay={0.06 * idx}
-                    className={`neo-card rounded-2xl bg-[#FFFFFF] p-4.5 ${
+                    delay={0.05 * idx}
+                    className={`rounded-2xl bg-[#FAF9F6] border border-[#0B1A30]/10 p-4.5 transition-all duration-200 hover:border-[#D4AF37]/60 hover:shadow-md ${
                       idx === aboutHighlights.length - 1 ? 'sm:col-span-2' : ''
                     }`}
                   >
                     <div className="flex items-start gap-3.5">
-                      <div
-                        style={{ backgroundColor: item.tint }}
-                        className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-[#0F172A] text-[#0F172A]"
-                      >
-                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0B1A30] text-[#D4AF37]">
+                        <Icon className="h-4.5 w-4.5" aria-hidden="true" />
                       </div>
                       <div>
-                        <h3 className="font-display text-base font-bold text-[#0F172A]">
+                        <h3 className="text-sm sm:text-base font-bold text-[#0B1A30]">
                           {item.title}
                         </h3>
-                        <p className="mt-1 text-sm leading-relaxed text-[#0F172A]/75">
+                        <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#475569]">
                           {item.detail}
                         </p>
                       </div>

@@ -44,50 +44,49 @@ export const GallerySection: React.FC = () => {
   return (
     <section
       id="gallery"
-      className="bg-[#FFFDF7] py-20 sm:py-24 border-b-2 border-[#0F172A]"
+      className="bg-[#FAF9F6] py-20 sm:py-24 border-b border-[#0B1A30]/10"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <SectionHeading
-            eyebrow="Academy Gallery & Flyers"
-            pillColor="#34D399"
-            title="Real Snapshots From Vision Classes."
-            description="Browse authentic classroom moments, student batches, teaching sessions, and our official course flyers—click any card to view full size!"
+            eyebrow="Life at Vision Classes"
+            title="Our Gallery"
+            description="Authentic classroom moments, student batches, teaching sessions, and official course flyers—select any item to view full size."
           />
-        </div>
 
-        {/* Category Filter Bar */}
-        <div
-          role="tablist"
-          aria-label="Gallery category filter"
-          className="mt-9 flex flex-wrap gap-2.5"
-        >
-          {GALLERY_CATEGORIES.map((category) => {
-            const active = activeCategory === category
-            return (
-              <button
-                key={category}
-                role="tab"
-                aria-selected={active}
-                type="button"
-                onClick={() => {
-                  setActiveCategory(category)
-                  setSelectedIndex(null)
-                }}
-                className={`neo-btn rounded-full px-4 py-2 font-playful text-xs sm:text-sm font-semibold cursor-pointer ${
-                  active
-                    ? 'bg-[#0F172A] text-[#FFD43B]'
-                    : 'bg-[#FFFFFF] text-[#0F172A] hover:bg-[#FFF6CC]'
-                }`}
-              >
-                {category}
-              </button>
-            )
-          })}
+          {/* Category Filter Bar */}
+          <div
+            role="tablist"
+            aria-label="Gallery category filter"
+            className="inline-flex flex-wrap gap-2 self-start lg:self-end rounded-full bg-[#FAF9F6] p-1.5 border border-[#0B1A30]/10"
+          >
+            {GALLERY_CATEGORIES.map((category) => {
+              const active = activeCategory === category
+              return (
+                <button
+                  key={category}
+                  role="tab"
+                  aria-selected={active}
+                  type="button"
+                  onClick={() => {
+                    setActiveCategory(category)
+                    setSelectedIndex(null)
+                  }}
+                  className={`rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                    active
+                      ? 'bg-[#0B1A30] text-[#FFFFFF] shadow-xs'
+                      : 'text-[#475569] hover:text-[#0B1A30] hover:bg-[#FFFFFF]'
+                  }`}
+                >
+                  {category}
+                </button>
+              )
+            })}
+          </div>
         </div>
 
         {/* All 9 Uploaded Images Grid */}
-        <div className="mt-9 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredPhotos.map((photo, index) => {
             const isFlyer = photo.category === 'Course Flyers'
             return (
@@ -95,33 +94,33 @@ export const GallerySection: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setSelectedIndex(index)}
-                  className="neo-card group relative block w-full overflow-hidden rounded-3xl bg-[#FFFFFF] text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+                  className="editorial-card group relative block w-full overflow-hidden rounded-2xl text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]"
                 >
                   <div
-                    className={`relative aspect-[4/3] overflow-hidden border-b-2 border-[#0F172A] ${
-                      isFlyer ? 'bg-[#FFF6CC]' : 'bg-[#0F172A]'
+                    className={`relative aspect-[4/3] overflow-hidden border-b border-[#0B1A30]/10 ${
+                      isFlyer ? 'bg-[#FAF9F6]' : 'bg-[#0B1A30]'
                     }`}
                   >
                     <img
                       src={photo.image}
                       alt={`${photo.title} (${photo.category})`}
                       className={`h-full w-full transition-transform duration-500 group-hover:scale-105 ${
-                        isFlyer ? 'object-contain p-1.5' : 'object-cover object-center'
+                        isFlyer ? 'object-contain p-2' : 'object-cover object-center'
                       }`}
                       loading="lazy"
                     />
-                    <span className="absolute top-3 right-3 flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#0F172A] bg-[#FFD43B] text-[#0F172A] opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-[2px_2px_0px_#0F172A]">
+                    <span className="absolute top-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#0B1A30]/90 border border-[#D4AF37]/60 text-[#D4AF37] opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-md">
                       <Expand className="h-4 w-4" aria-hidden="true" />
                     </span>
                   </div>
                   <div className="p-5">
-                    <span className="inline-block rounded-full border border-[#0F172A] bg-[#E0F2FE] px-2.5 py-0.5 font-playful text-[0.68rem] font-semibold uppercase tracking-wider text-[#0F172A]">
+                    <span className="inline-block rounded-full bg-[#FAF9F6] border border-[#D4AF37]/45 px-2.5 py-0.5 text-[0.68rem] font-semibold uppercase tracking-wider text-[#1E3A8A]">
                       {photo.category}
                     </span>
-                    <h3 className="mt-2 font-display text-lg font-extrabold text-[#0F172A]">
+                    <h3 className="mt-2.5 text-base sm:text-lg font-bold text-[#0B1A30]">
                       {photo.title}
                     </h3>
-                    <p className="mt-1 text-xs leading-relaxed font-medium text-[#0F172A]/75">
+                    <p className="mt-1 text-xs leading-relaxed text-[#475569]">
                       {photo.caption}
                     </p>
                   </div>
@@ -138,23 +137,23 @@ export const GallerySection: React.FC = () => {
           role="dialog"
           aria-modal="true"
           aria-label={selectedPhoto.title}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/85 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1A30]/90 p-4 backdrop-blur-sm"
           onClick={() => setSelectedIndex(null)}
         >
           <div
-            className="neo-card relative max-w-4xl w-full overflow-hidden rounded-3xl bg-[#FFFFFF]"
+            className="relative max-w-4xl w-full overflow-hidden rounded-2xl bg-[#FFFFFF] border border-[#D4AF37]/40 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               aria-label="Close gallery viewer"
               onClick={() => setSelectedIndex(null)}
-              className="neo-btn absolute top-3 right-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-[#FFD43B] text-[#0F172A] cursor-pointer"
+              className="absolute top-3 right-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-[#0B1A30] border border-[#D4AF37]/50 text-[#FFFFFF] hover:bg-[#1E3A8A] transition-colors cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
 
-            <div className="relative bg-[#0F172A]">
+            <div className="relative bg-[#071222]">
               <img
                 src={selectedPhoto.image}
                 alt={selectedPhoto.title}
@@ -172,7 +171,7 @@ export const GallerySection: React.FC = () => {
                           : (prev - 1 + filteredPhotos.length) % filteredPhotos.length,
                       )
                     }
-                    className="neo-btn absolute left-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-[#FFFFFF] text-[#0F172A] hover:bg-[#FFD43B] cursor-pointer"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-[#FFFFFF]/95 border border-[#0B1A30]/15 text-[#0B1A30] hover:bg-[#D4AF37] hover:text-[#0B1A30] transition-colors cursor-pointer shadow-md"
                   >
                     <ChevronLeft className="h-5 w-5" />
                   </button>
@@ -184,7 +183,7 @@ export const GallerySection: React.FC = () => {
                         prev === null ? 0 : (prev + 1) % filteredPhotos.length,
                       )
                     }
-                    className="neo-btn absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-[#FFFFFF] text-[#0F172A] hover:bg-[#FFD43B] cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-[#FFFFFF]/95 border border-[#0B1A30]/15 text-[#0B1A30] hover:bg-[#D4AF37] hover:text-[#0B1A30] transition-colors cursor-pointer shadow-md"
                   >
                     <ChevronRight className="h-5 w-5" />
                   </button>
@@ -192,16 +191,14 @@ export const GallerySection: React.FC = () => {
               )}
             </div>
 
-            <div className="p-6 bg-[#FFFDF7] border-t-2 border-[#0F172A]">
-              <span className="inline-block rounded-full border border-[#0F172A] bg-[#FFD43B] px-3 py-0.5 font-playful text-xs font-semibold text-[#0F172A]">
+            <div className="p-6 bg-[#FAF9F6] border-t border-[#0B1A30]/10">
+              <span className="inline-block rounded-full border border-[#D4AF37]/50 bg-[#FFFFFF] px-3 py-0.5 text-xs font-semibold text-[#1E3A8A]">
                 {selectedPhoto.category}
               </span>
-              <h3 className="mt-2 font-display text-xl font-extrabold text-[#0F172A]">
+              <h3 className="mt-2 font-serif-display text-xl font-bold text-[#0B1A30]">
                 {selectedPhoto.title}
               </h3>
-              <p className="mt-1 text-sm font-medium text-[#0F172A]/75">
-                {selectedPhoto.caption}
-              </p>
+              <p className="mt-1 text-sm text-[#475569]">{selectedPhoto.caption}</p>
             </div>
           </div>
         </div>

@@ -7,6 +7,7 @@ import { CoursesSection } from './components/CoursesSection'
 import { WhyChooseSection } from './components/WhyChooseSection'
 import { LearningExperienceSection } from './components/LearningExperienceSection'
 import { AdmissionProcessSection } from './components/AdmissionProcessSection'
+import { FaqSection } from './components/FaqSection'
 import { EnquirySection } from './components/EnquirySection'
 import { TestimonialsSection } from './components/TestimonialsSection'
 import { GallerySection } from './components/GallerySection'
@@ -35,10 +36,10 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-[#FFFDF7] text-[#0F172A]">
+      <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#0B1A30]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:border-2 focus:border-[#0F172A] focus:bg-[#FFD43B] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[#0F172A]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:border focus:border-[#D4AF37] focus:bg-[#0B1A30] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#FFFFFF]"
         >
           Skip to main content
         </a>
@@ -55,17 +56,18 @@ export function App() {
           <WhyChooseSection />
           <LearningExperienceSection />
           <AdmissionProcessSection onEnquireClick={() => scrollToEnquiry()} />
-          <EnquirySection
-            selectedCourse={selectedCourse}
-            onCourseChange={(courseTitle) => setSelectedCourse(courseTitle)}
-          />
+          <GallerySection />
           <TestimonialsSection
             onShareFeedbackClick={() =>
               scrollToEnquiry('General Academic & Computer Enquiry')
             }
           />
-          <GallerySection />
+          <EnquirySection
+            selectedCourse={selectedCourse}
+            onCourseChange={(courseTitle) => setSelectedCourse(courseTitle)}
+          />
           <ContactSection />
+          <FaqSection />
         </main>
 
         <Footer />
