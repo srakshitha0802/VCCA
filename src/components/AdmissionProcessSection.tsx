@@ -13,7 +13,7 @@ export const AdmissionProcessSection: React.FC<AdmissionProcessSectionProps> = (
   return (
     <section
       id="admissions"
-      className="bg-[#FFFFFF] py-20 sm:py-24 border-b border-[#0B1A30]/10"
+      className="bg-[#FFFFFF] py-16 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">

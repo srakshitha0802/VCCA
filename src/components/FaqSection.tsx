@@ -3,13 +3,15 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
 import { academyConfig } from '../config/academyConfig'
 import { Reveal, SectionHeading } from './MotionPrimitives'
+import { CurveTextureBackdrop } from './CurveTextures'
 
 export const FaqSection: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <section id="faq" className="bg-[#FAF9F6] py-20 sm:py-24 border-b border-[#0B1A30]/10">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+    <section id="faq" className="relative overflow-hidden bg-[#FAF9F6] py-16 sm:py-20">
+      <CurveTextureBackdrop />
+      <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Common Questions"
           title="Frequently Asked Questions"

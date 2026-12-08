@@ -33,7 +33,7 @@ const aboutHighlights = [
 
 export const AboutSection: React.FC = () => {
   return (
-    <section id="about" className="bg-[#FFFFFF] py-20 sm:py-24 border-b border-[#0B1A30]/10">
+    <section id="about" className="bg-[#FFFFFF] py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           {/* Left Real Classroom Photo Showcase */}

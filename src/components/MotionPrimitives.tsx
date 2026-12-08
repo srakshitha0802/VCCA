@@ -1,5 +1,5 @@
 import React from 'react'
-import { motion, useReducedMotion, type HTMLMotionProps } from 'framer-motion'
+import { motion, useReducedMotion, useScroll, useSpring, type HTMLMotionProps } from 'framer-motion'
 
 const EASE_EDITORIAL = [0.22, 1, 0.36, 1] as const
 
@@ -12,7 +12,7 @@ interface RevealProps extends HTMLMotionProps<'div'> {
 export const Reveal: React.FC<RevealProps> = ({
   children,
   delay = 0,
-  y = 18,
+  y = 22,
   className = '',
   ...props
 }) => {
@@ -27,12 +27,35 @@ export const Reveal: React.FC<RevealProps> = ({
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.55, delay, ease: EASE_EDITORIAL }}
+      transition={{ duration: 0.6, delay, ease: EASE_EDITORIAL }}
       className={className}
       {...props}
     >
       {children}
     </motion.div>
+  )
+}
+
+/**
+ * Top Champagne Gold scroll progress indicator bar.
+ */
+export const ScrollProgressBar: React.FC = () => {
+  const prefersReduced = useReducedMotion()
+  const { scrollYProgress } = useScroll()
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  })
+
+  if (prefersReduced) return null
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      style={{ scaleX }}
+      className="fixed top-0 left-0 right-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-[#D4AF37] via-[#F3E8C8] to-[#1E3A8A] pointer-events-none"
+    />
   )
 }
 

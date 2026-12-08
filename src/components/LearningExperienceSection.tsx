@@ -2,6 +2,7 @@ import React from 'react'
 import { ArrowRight } from 'lucide-react'
 import { academyConfig } from '../config/academyConfig'
 import { Reveal, SectionHeading } from './MotionPrimitives'
+import { CurveTextureBackdrop } from './CurveTextures'
 
 const LEARNING_JOURNEY = [
   { step: '01', label: 'Conceptual Learning' },
@@ -14,9 +15,10 @@ export const LearningExperienceSection: React.FC = () => {
   return (
     <section
       id="learning-experience"
-      className="bg-[#FAF9F6] py-20 sm:py-24 border-b border-[#0B1A30]/10"
+      className="relative overflow-hidden bg-[#FAF9F6] py-16 sm:py-20"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <CurveTextureBackdrop />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Inside Our Classrooms"
           title="Our Learning Experience"

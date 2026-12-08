@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 import { academyConfig, type CourseCategory, type CourseItem } from '../config/academyConfig'
 import { Reveal, SectionHeading } from './MotionPrimitives'
+import { CurveTextureBackdrop } from './CurveTextures'
 
 interface CoursesSectionProps {
   onEnquireCourse: (courseTitle: string) => void
@@ -59,8 +60,9 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onEnquireCourse 
     value ? value : 'Contact us for course details.'
 
   return (
-    <section id="courses" className="bg-[#FAF9F6] py-20 sm:py-24 border-b border-[#0B1A30]/10">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="courses" className="relative overflow-hidden bg-[#FAF9F6] py-16 sm:py-20">
+      <CurveTextureBackdrop />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div
           id="academic-programs"
           className="scroll-mt-24 flex flex-col lg:flex-row lg:items-end justify-between gap-8"

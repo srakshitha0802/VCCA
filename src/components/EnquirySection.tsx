@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { academyConfig } from '../config/academyConfig'
 import { Reveal, SectionHeading } from './MotionPrimitives'
+import { CurveTextureBackdrop } from './CurveTextures'
 
 interface EnquirySectionProps {
   selectedCourse: string
@@ -181,9 +182,10 @@ export const EnquirySection: React.FC<EnquirySectionProps> = ({
   return (
     <section
       id="enquiry"
-      className="bg-[#FAF9F6] py-20 sm:py-24 border-b border-[#0B1A30]/10"
+      className="relative overflow-hidden bg-[#FAF9F6] py-16 sm:py-20"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <CurveTextureBackdrop />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-12 items-start">
           {/* Left Column */}
           <div className="lg:col-span-5">

@@ -19,7 +19,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
   return (
     <section
       id="testimonials"
-      className="bg-[#FFFFFF] py-16 sm:py-20 border-b border-[#0B1A30]/10"
+      className="bg-[#FFFFFF] py-14 sm:py-18"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {verifiedTestimonials.length > 0 ? (
